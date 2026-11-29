@@ -1,0 +1,90 @@
+<section class="container">
+  <h1>Gestão de Obras</h1>
+
+@if (mensagemFeedback()){
+  <div class="alert">{{ mensagemFeedback() }}</div>
+}
+
+<!-- Formuláriuo de cadastro -->
+ <form [formGroup]="form" (ngSubmit)="salvar()" class="form-card">
+  <h2>Nova Obra</h2>
+
+  <div class="campo">
+    <label for="nome">Nome:</label>
+    <input id="nome" type="text" formControlName="nome" placeholder="Ex: Residencial Vista Verde">
+    @if (form.controls.nome.invalid && form.controls.nome.touched) {
+        <small class="erro">Nome é obrigatório (máx. 150 caracteres).</small>
+      }
+  </div>
+
+  <div class="campo">
+    <label for="statusObra">Status: *</label>
+    <select id="statusObra" formControlName="statusObra">
+      @for (status of statusOpcoes; track status){
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo-duplo">
+    <div class="campo">
+      <label for="dataInicio">Data Início:</label>
+      <input id="dataInicio" type="date" formControlName="dataInicio">
+    </div>
+
+    <div class="campo">
+      <label for="dataPrevisaoTermino">Data Previsão Término:</label>
+      <input id="dataPrevisaoTermino" type="date" formControlName="dataPrevisaoTermino">
+    </div>
+  </div>
+
+  <div class="campo">
+    <label for="descricao">Descrição</label>
+    <textarea name="descricao" id="descricao" row="3" formControlName="descricao"></textarea>
+  </div>
+
+  <button type="submit" [disabled]="salvando()">
+    {{salvando() ? 'Salvando...':'Cadastrar Obra!'}}
+  </button>
+ </form>
+ <hr>
+ <!-- Listagem com httpResource -->
+  <h2>Obras cadastradas</h2>
+@if (obraService.obrasResource.isLoading()){
+  <p>Carregando obras...</p>
+}@else if(obraService.obrasResource.error()){
+  <p class="erro">Não foi possível carregar as obras. Verifique se o backend Java está rodando na porta 8080.</p>
+}@else {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <td>Nome</td>
+        <td>Início</td>
+        <td>status</td>
+        <td>Previsões</td>
+        <td>Ações</td>
+      </tr>
+    </thead>
+    <tbody>
+      @for (obra of obraService.obrasResource.value(); track obra.id){
+        <tr>
+            <td>{{ obra.id }}</td>
+            <td>{{ obra.nome }}</td>
+            <td>{{ obra.statusObra }}</td>
+            <td>{{ obra.dataInicio ? (obra.dataInicio | date:'dd/MM/yyyy'): '-' }}</td>
+            <td>{{ obra.dataPrevisaoTermino ? (obra.dataPrevisaoTermino | date:'dd/MM/yyyy') : '-'}}</td>
+            <td>
+              <button type="button" (click)="excluir(obra.id,obra.nome)">Excluir Obra</button>
+            </td>
+        </tr>
+      } @empty {
+          <tr>
+            <td colspan="6">Nenhuma obra cadastrada ainda.</td>
+          </tr>
+      }
+    </tbody>
+  </table>
+}
+
+</section>

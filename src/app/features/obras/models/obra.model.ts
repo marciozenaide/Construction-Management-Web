@@ -17,8 +17,8 @@ export interface ObraRequest {
   descricao?: string;
   endereco?: string;
   statusObra: StatusObra;
-  dataInicio: string;           // Formato ISO: YYYY-MM-DD
-  dataPrevisaoTermino: string;  // Formato ISO: YYYY-MM-DD
+  dataInicio?: string;           // Formato ISO: YYYY-MM-DD
+  dataPrevisaoTermino?: string;  // Formato ISO: YYYY-MM-DD
 }
 
 export interface MessageResponse {
