@@ -47,9 +47,11 @@
     {{salvando() ? 'Salvando...':'Cadastrar Obra!'}}
   </button>
  </form>
+
  <hr>
- <!-- Listagem com httpResource -->
-  <h2>Obras cadastradas</h2>
+
+<!-- Listagem com httpResource -->
+<h2>Obras cadastradas</h2>
 @if (obraService.obrasResource.isLoading()){
   <p>Carregando obras...</p>
 }@else if(obraService.obrasResource.error()){

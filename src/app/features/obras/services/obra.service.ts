@@ -1,7 +1,6 @@
 import { MessageResponse, ObraRequest } from './../models/obra.model';
 import { HttpClient, httpResource } from "@angular/common/http"
 import { inject, Injectable } from "@angular/core"
-import { readonly } from "@angular/forms/signals"
 import { ObraResponse } from "../models/obra.model"
 import { Observable, tap } from 'rxjs';
 

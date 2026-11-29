@@ -6,5 +6,9 @@ export const routes: Routes = [
   {
     path: 'obras',
     loadComponent: () => import('./features/obras/pages/obras-page/obras-page').then(m => m.ObrasPage)
+  },
+   {
+    path: 'trabalhadores',
+    loadComponent: () => import('./features/trabalhadores/pages/trabalhadores-page/trabalhadores-page').then(m => m.TrabalhadoresPage)
   }
 ];

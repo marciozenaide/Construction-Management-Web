@@ -74,8 +74,5 @@ export class ObrasPage {
       next: (res) => this.mensagemFeedback.set(res.message),
       error: (err) => console.error('Erro ao excluir:', err)
     });
-
   }
-
-
 }

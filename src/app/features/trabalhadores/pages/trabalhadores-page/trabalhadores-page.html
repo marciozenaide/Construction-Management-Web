@@ -1,0 +1,91 @@
+<section class="container">
+<h1>Gestão de Funcionários</h1>
+
+@if (mensagemFeedback()){
+  <div class="alert">{{ mensagemFeedback() }}</div>
+}
+
+<!-- Formuláriuo de cadastro -->
+ <form [formGroup]="form" (ngSubmit)="salvar()" class="form-card">
+  <h2>Novo Funcionário</h2>
+
+  <div class="campo">
+    <label for="nome">Nome: *</label>
+    <input id="nome" type="text" name="nome" formControlName="nome" placeholder="Ex: João da Silva">
+    @if (form.controls.nome.invalid && form.controls.nome.touched){
+      <small class="erro">Nome é obrigatório (máx. 150 caracteres).</small>
+    }
+  </div>
+  <div class="campo">
+    <label for="cpf">CPF: *</label>
+      <input id="cpf" type="text" formControlName="cpf" placeholder="000.000.000-00" maxlength="14">
+      @if (form.controls.cpf.invalid && form.controls.cpf.touched) {
+        <small class="erro">CPF é obrigatório (máx. 14 caracteres).</small>
+      }
+  </div>
+  <div class="campo">
+    <label for="funcao">Função: *</label>
+      <input id="funcao" type="text" formControlName="funcao" placeholder="Ex: Pedreiro, Mestre de Obras, Engenheiro">
+      @if (form.controls.funcao.invalid && form.controls.funcao.touched) {
+        <small class="erro">Função é obrigatória (máx. 100 caracteres).</small>
+      }
+  </div>
+  <div class="campo">
+     <label for="email">E-mail</label>
+      <input id="email" type="email" formControlName="email" placeholder="joao@email.com">
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <small class="erro">Informe um e-mail válido.</small>
+      }
+  </div>
+  <div class="campo">
+      <label for="telefone">Telefone</label>
+      <input id="telefone" type="text" formControlName="telefone" placeholder="(21) 99999-9999" maxlength="20">
+  </div>
+  <button type="submit" [disabled]="salvando()">
+    {{salvando()? "Salvando...":"Cadastrar funcionário"}}
+  </button>
+ </form>
+
+ <hr>
+
+<!-- Listagem com httpResource -->
+<h2>Funcionário cadastradas</h2>
+@if (trabalhadorService.trabalhadoresResource.isLoading()){
+  <p>Carregando funcionários...</p>
+}@else if(trabalhadorService.trabalhadoresResource.error()){
+  <p class="erro">Não foi possível carregar os funcinários. Verifique se o backend Java está rodando na porta 8080.</p>
+}@else {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <td>Nome</td>
+        <td>CPF</td>
+        <td>Função</td>
+        <td>E-mail</td>
+        <td>Telefone</td>
+        <td>Ações</td>
+      </tr>
+    </thead>
+    <tbody>
+      @for (trab of trabalhadorService.trabalhadoresResource.value(); track trab.id){
+        <tr>
+            <td>{{ trab.id }}</td>
+            <td>{{ trab.nome }}</td>
+            <td>{{ trab.cpf }}</td>
+            <td>{{ trab.funcao }}</td>
+            <td>{{ trab.email }}</td>
+            <td>{{ trab.telefone }}</td>
+            <td>
+              <button type="button" (click)="excluir(trab.id, trab.nome)">Excluir</button>
+            </td>
+        </tr>
+      } @empty {
+          <tr>
+            <td colspan="7">Nenhum trabalhador cadastrado ainda.</td>
+          </tr>
+      }
+    </tbody>
+  </table>
+}
+</section>
