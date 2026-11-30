@@ -10,5 +10,9 @@ export const routes: Routes = [
    {
     path: 'trabalhadores',
     loadComponent: () => import('./features/trabalhadores/pages/trabalhadores-page/trabalhadores-page').then(m => m.TrabalhadoresPage)
+  },
+   {
+    path: 'tarefa',
+    loadComponent: () => import('./features/tarefas/pages/tarefa-page/tarefa-page').then(m => m.TarefaPage)
   }
 ];
