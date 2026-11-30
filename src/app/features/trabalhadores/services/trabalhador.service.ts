@@ -7,7 +7,7 @@ import { MessageResponse } from '../../obras/models/obra.model';
 @Injectable({
   providedIn: 'root'
 })
-export class trabalhadorService {
+export class TrabalhadorService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = '/api/trabalhadores';
 

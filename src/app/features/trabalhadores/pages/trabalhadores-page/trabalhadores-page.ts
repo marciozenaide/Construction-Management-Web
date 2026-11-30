@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, ɵInternalFormsSharedModule } from '@angular/forms';
-import { trabalhadorService } from '../../services/trabalhador.service';
+import { TrabalhadorService } from '../../services/trabalhador.service';
 import { trabalhadorRequest } from '../../models/trabalhador.model';
 
 @Component({
@@ -11,7 +11,7 @@ import { trabalhadorRequest } from '../../models/trabalhador.model';
 })
 export class TrabalhadoresPage {
   private readonly fb = inject(FormBuilder);
-  private readonly trabalhadorService = inject(trabalhadorService);
+  private readonly trabalhadorService = inject(TrabalhadorService);
 
   protected readonly salvando = signal(false);
   protected readonly mensagemFeedback = signal<string | null>(null);

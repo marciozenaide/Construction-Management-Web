@@ -1,0 +1,138 @@
+
+<section class="container">
+  <h1>Gestão de Tarefa</h1>
+
+@if (mensagemFeedback()){
+  <div class="alert">{{ mensagemFeedback() }}</div>
+}
+
+<!-- Formuláriuo de cadastro -->
+ <form [formGroup]="form" (ngSubmit)="salvar()" class="form-card">
+  <h2>Nova Tarefa</h2>
+
+  <div class="campo">
+    <label for="obra">Obra *</label>
+    <select id="obra" formControlName="obraId">
+      <option [value]="0" disabled>Selecione uma obra...</option>
+      @for (obra of obraService.obrasResource.value(); track obra.id) {
+        <option [value]="obra.id">{{ obra.nome }}</option>
+      }
+    </select>
+    @if (form.controls.obraId.invalid && form.controls.obraId.touched) {
+      <small class="erro">Selecione uma obra.</small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="trabalhador">Trabalhador Responsável *</label>
+    <select id="trabalhador" formControlName="trabalhadorId">
+      <option [value]="0" disabled>Selecione um trabalhador...</option>
+      @for (trab of trabalhadorService.trabalhadoresResource.value(); track trab.id) {
+        <option [value]="trab.id">{{ trab.nome }} ({{ trab.funcao }})</option>
+      }
+    </select>
+    @if (form.controls.trabalhadorId.invalid && form.controls.trabalhadorId.touched) {
+      <small class="erro">Selecione um trabalhador.</small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="nome">Titulo:</label>
+    <input id="titulo" type="text" formControlName="titulo" placeholder="Ex: Reboco da parede externa">
+    @if (form.controls.titulo.invalid && form.controls.titulo.touched) {
+        <small class="erro">Titulo é obrigatório (máx. 150 caracteres).</small>
+      }
+  </div>
+
+  <div class="campo">
+    <label for="statusTarefa">Status: *</label>
+    <select id="statusTarefa" formControlName="statusTarefa">
+      @for (status of statusOpcoesTarefa; track status){
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="prioridade">Prioridade: *</label>
+    <select id="prioridade" formControlName="prioridade">
+      @for (prioridade of prioridadeOpcoes; track prioridade){
+        <option [value]="prioridade">{{ prioridade }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo-triplo">
+      <div class="campo">
+        <label for="dataInicio">Início</label>
+        <input id="dataInicio" type="date" formControlName="dataInicio">
+      </div>
+
+      <div class="campo">
+        <label for="dataPrevisao">Previsão Término</label>
+        <input id="dataPrevisao" type="date" formControlName="dataPrevisaoTermino">
+      </div>
+
+      <div class="campo">
+        <label for="dataConclusao">Conclusão</label>
+        <input id="dataConclusao" type="date" formControlName="dataConclusao">
+      </div>
+  </div>
+
+
+  <div class="campo">
+    <label for="descricao">Descrição</label>
+    <textarea name="descricao" id="descricao" row="3" formControlName="descricao"></textarea>
+  </div>
+
+  <button type="submit" [disabled]="salvando()">
+    {{salvando() ? 'Salvando...':'Cadastrar Tarefa!'}}
+  </button>
+ </form>
+
+ <hr>
+
+<!-- Listagem com httpResource -->
+<h2>Tarefas cadastradas</h2>
+@if (tarefaService.tarefasResource.isLoading()){
+  <p>Carregando tarefas...</p>
+}@else if(tarefaService.tarefasResource.error()){
+  <p class="erro">Não foi possível carregar as tarefas. Verifique se o backend Java está rodando na porta 8080.</p>
+}@else {
+  <table>
+    <thead>
+      <tr>
+         <th>ID</th>
+          <th>Título</th>
+          <th>Obra</th>
+          <th>Responsável</th>
+          <th>Status</th>
+          <th>Prioridade</th>
+          <th>Previsão</th>
+          <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (tarefa of tarefaService.tarefasResource.value(); track tarefa.id){
+        <tr>
+            <td>{{ tarefa.id }}</td>
+            <td>{{ tarefa.titulo }}</td>
+            <td>{{ tarefa.obraNome }}</td>
+            <td>{{ tarefa.trabalhadorNome }}</td>
+            <td>{{ tarefa.statusTarefa }}</td>
+            <td>{{ tarefa.prioridade || '-' }}</td>
+            <td>{{ tarefa.dataPrevisaoTermino ? (tarefa.dataPrevisaoTermino | date:'dd/MM/yyyy') : '-' }}</td>
+            <td>
+              <button type="button" (click)="excluir(tarefa.id, tarefa.titulo)">Excluir</button>
+            </td>
+        </tr>
+      } @empty {
+          <tr>
+            <td colspan="12">Nenhuma tarefa cadastrada ainda.</td>
+          </tr>
+      }
+    </tbody>
+  </table>
+}
+
+</section>
