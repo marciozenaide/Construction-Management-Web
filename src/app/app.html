@@ -1,6 +1,10 @@
-<nav style="margin-bottom: 1rem;">
-  <a routerLink="/obras" routerLinkActive="ativo">Obras</a> |
-  <a routerLink="/trabalhadores" routerLinkActive="ativo">Trabalhadores</a> |
-  <a routerLink="/tarefas" routerLinkActive="ativo">Tarefas</a>
-</nav>
+@if (authService.estaAutenticado()) {
+  <nav style="margin-bottom: 1rem;">
+    <a routerLink="/obras" routerLinkActive="ativo">Obras</a> |
+    <a routerLink="/trabalhadores" routerLinkActive="ativo">Trabalhadores</a> |
+    <a routerLink="/tarefas" routerLinkActive="ativo">Tarefas</a> |
+    <span>Olá, {{ authService.usuarioNome() }}</span>
+    <button type="button" (click)="authService.logout()">Sair</button>
+  </nav>
+}
 <router-outlet />

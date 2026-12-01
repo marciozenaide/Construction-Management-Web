@@ -1,0 +1,39 @@
+<section class="login-container">
+  <h1>{{ modoCadastro() ? 'Criar Conta' : 'Acesso ao Sistema' }}</h1>
+
+  @if (mensagemErro()) {
+    <div class="erro">{{ mensagemErro() }}</div>
+  }
+
+  @if (mensagemSucesso()) {
+    <div class="sucesso">{{ mensagemSucesso() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="enviar()">
+    @if (modoCadastro()) {
+      <div class="campo">
+        <label for="nome">Nome *</label>
+        <input id="nome" type="text" formControlName="nome" placeholder="Seu nome completo">
+      </div>
+    }
+    <div class="campo">
+      <label for="email">E-mail *</label>
+      <input id="email" type="email" formControlName="email" placeholder="seu@email.com">
+    </div>
+
+    <div class="campo">
+      <label for="senha">Senha *</label>
+      <input id="senha" type="password" formControlName="senha" placeholder="Mínimo 6 caracteres">
+    </div>
+
+    <button type="submit" [disabled]="carregando()">
+      {{ carregando() ? 'Aguarde...' : (modoCadastro() ? 'Cadastrar' : 'Entrar') }}
+    </button>
+  </form>
+
+  <p>
+    <button type="button" (click)="alternarModo()">
+      {{ modoCadastro() ? 'Já tenho conta (Fazer Login)' : 'Não tem conta? Cadastre-se' }}
+    </button>
+  </p>
+</section>
